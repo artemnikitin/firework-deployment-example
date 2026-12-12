@@ -397,3 +397,13 @@ variable "registry_allowed_cidrs" {
   default     = ["10.0.0.0/8"]
   description = "Source CIDRs allowed to reach the internal registry load balancer. The demo default covers private 10/8 data-plane networks; set a narrower list when required."
 }
+
+variable "sandbox_url" {
+  description = "Dedicated sandbox HTTPS origin shown in the status UI when configured."
+  type        = string
+  default     = ""
+  validation {
+    condition     = var.sandbox_url == "" || can(regex("^https://[a-z0-9.-]+(:[0-9]+)?/?$", var.sandbox_url))
+    error_message = "Use an HTTPS origin without a path or credentials."
+  }
+}

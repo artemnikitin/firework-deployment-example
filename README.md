@@ -133,3 +133,5 @@ The data-plane wrappers capture the control-plane state bucket before destroy,
 then remove only local-volume records whose bound cloud node no longer exists.
 Use raw `terraform destroy` instead when retained disks and their fail-closed
 bindings must be preserved for explicit recovery.
+
+[Dedicated operator sandbox hosts on AWS and GCP](docs/sandbox.md)

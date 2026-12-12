@@ -68,3 +68,8 @@ IAM changes can take up to a minute to propagate.
 - Project roles: **IAM & Admin → IAM**
   (`console.cloud.google.com/iam-admin/iam`), edit the principal's row or
   **+ GRANT ACCESS**, then **+ ADD ANOTHER ROLE** for each role above.
+
+The opt-in sandbox uses these Compute, IAM, Secret Manager, Storage and DNS
+roles to create a dedicated host identity. Its runtime grants are secret
+access on the two configured sandbox secrets and conditional object viewer
+access on the image bucket's sandbox prefix.
