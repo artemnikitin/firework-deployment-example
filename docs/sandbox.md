@@ -21,8 +21,9 @@ jailed VMs independently of the HTTPS process.
 
 2. Publish the approved GitOps catalog to the configured images bucket. The
    host reads `sandbox/catalog.json` and the content-addressed root disk. For
-   GCS, enable uniform bucket-level access for conditional IAM. Use a resident
-   quiesce-capable guest init and verify the pin before rollout.
+   GCS, enable uniform bucket-level access for conditional IAM. Verify that
+   the catalog records the guest init built from the pinned Firework main
+   revision before rollout.
 3. Create two secrets in Secrets Manager or Secret Manager. The sandbox
    token secret holds a fresh opaque token. Provision it independently of the
    status operator token. The TLS secret is a JSON object with `certificate`
@@ -68,8 +69,12 @@ Record the provider's instance image ID, machine type, `uname -r` and
 `firecracker --version` from the exact host under test. Confirm /dev/kvm
 and the expected ext4 UUID at /srv/sandbox. Start the approved environment,
 stop the API and observe expiry, then restart the API. Check the fixture's
-marker before and after a second boot and same-host reboot. Check quiesce
-and the unconfirmed-flush path. Exercise two network-enabled environments
+marker before and after a second boot and same-host reboot. On stop and
+expiry, check that the host reports an unconfirmed guest flush. The workspace
+uses Firecracker Writeback mode. Verify a write flushed inside the guest
+survives stop and restart, with the fixture marker as a separate readiness
+check. Buffered guest writes can be lost when the VM stops. Exercise two
+network-enabled environments
 and one without a NIC. Verify DNS, public egress, denied host, metadata,
 private and peer access, and denied unsolicited ingress.
 
