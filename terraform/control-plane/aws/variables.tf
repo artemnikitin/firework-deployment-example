@@ -478,3 +478,13 @@ variable "api_task_port" {
   type        = number
   default     = 9445
 }
+
+variable "sandbox_url" {
+  description = "Dedicated sandbox HTTPS origin shown in the status UI when configured."
+  type        = string
+  default     = ""
+  validation {
+    condition     = var.sandbox_url == "" || can(regex("^https://[a-z0-9.-]+(:[0-9]+)?/?$", var.sandbox_url))
+    error_message = "Use an HTTPS origin without a path or credentials."
+  }
+}

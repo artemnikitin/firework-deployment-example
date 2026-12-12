@@ -99,6 +99,7 @@ locals {
     node_stale_ttl       = var.node_stale_ttl
     node_down_retention  = var.node_down_retention
     node_stale_retention = var.node_stale_retention
+    sandbox_url          = var.sandbox_url
     operator_token_file  = "${local.secrets_mount}/secrets/operator-token"
     tls = {
       cert_file = "${local.secrets_mount}/tls/server.crt"
@@ -133,6 +134,7 @@ locals {
     git_repo_url               = var.git_repo_url
     reconcile_on_start         = var.reconcile_on_start
     github_webhook_secret_file = "${local.secrets_mount}/secrets/webhook-secret"
+    sandbox_url                = var.sandbox_url
     operator_token_file        = "${local.secrets_mount}/secrets/operator-token"
     tls = {
       cert_file      = "${local.secrets_mount}/tls/server.crt"

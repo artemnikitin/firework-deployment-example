@@ -43,6 +43,7 @@ locals {
       printf '%s\n' \
         'role: "api"' \
         'api_listen_addr: "${var.api_listen_addr}"' \
+        'sandbox_url: "${var.sandbox_url}"' \
         'operator_token_file: "/tmp/firework/secrets/operator-token"' \
         'ingress_domain: "${var.service_ingress_domain}"' \
         'state:' \

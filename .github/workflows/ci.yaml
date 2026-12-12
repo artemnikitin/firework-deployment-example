@@ -61,6 +61,9 @@ jobs:
           - provider: aws
             directory: packer/aws
             validate_args: ""
+          - provider: sandbox
+            directory: packer/sandbox
+            validate_args: "-var=gcp_project=test-project -var=sandbox_source=."
           - provider: gcp
             directory: packer/gcp
             validate_args: "-var=gcp_project=test-project"
@@ -82,7 +85,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Packer scripts
-        run: shellcheck packer/aws/*.sh packer/gcp/*.sh packer/scripts/*.sh
+        run: shellcheck packer/aws/*.sh packer/gcp/*.sh packer/scripts/*.sh packer/sandbox/*.sh
       - name: Startup templates
         run: shellcheck terraform/data-plane/aws/templates/user-data.sh.tpl terraform/data-plane/gcp/templates/startup-script.sh.tpl
 

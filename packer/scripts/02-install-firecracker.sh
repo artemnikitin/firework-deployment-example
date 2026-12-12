@@ -8,6 +8,9 @@ URL="https://github.com/firecracker-microvm/firecracker/releases/download/v${FIR
 
 cd /tmp
 curl -sL "${URL}" -o "${TARBALL}"
+if [[ -n "${FIRECRACKER_SHA256:-}" ]]; then
+  printf '%s  %s\n' "$FIRECRACKER_SHA256" "$TARBALL" | sha256sum --check
+fi
 tar -xzf "${TARBALL}"
 
 RELEASE_DIR="release-v${FIRECRACKER_VERSION}-${ARCH}"
